@@ -1,0 +1,29 @@
+{
+  "to": "[Partner / team]",
+  "from": "[Name]",
+  "date": "[Date]",
+  "re": "Whether share transfer restrictions in a private company's SHA bind the company",
+  "sections": [
+    {"heading": "Question presented",
+     "paragraphs": ["Can the company refuse to register a transfer of shares that breaches a right of first refusal set out in the shareholders' agreement but not in the articles of association?"]},
+    {"heading": "Short answer",
+     "paragraphs": ["**Probably not, unless the restriction is also in the articles.** The Supreme Court has held that a restriction on transfer not contained in the articles does not bind the company or its shareholders.⟦RANGARAJ⟧ Confidence: likely. The answer turns on whether the articles were amended to include the restriction."]},
+    {"heading": "Facts and assumptions",
+     "paragraphs": ["1. [Facts given.]", "2. Assumption: the articles of association were not amended after the SHA was signed. [Confirm with the client.]"]},
+    {"heading": "Applicable law",
+     "paragraphs": ["Companies Act 2013, s 58 [quote the relevant part; check the version in force]."]},
+    {"heading": "Analysis",
+     "subsections": [
+       {"heading": "Issue 1: Effect of a restriction found only in the SHA",
+        "paragraphs": ["[Rule, leading authority and what it decided, application, counter-argument.] *V B Rangaraj* remains the starting point.⟦RANGARAJ⟧ [Later cases and their treatment of it, each checked.]"]}
+     ]},
+    {"heading": "Risks and open points",
+     "paragraphs": ["[What could change the answer.]"]},
+    {"heading": "Recommendation and next steps",
+     "paragraphs": ["[What to do, who does it, by when; questions for the client.]"]}
+  ],
+  "authorities": [
+    ["Authority", "Citation", "Court & bench", "Point relied on (para)", "Later history", "Checked"],
+    ["*V B Rangaraj v V B Gopalakrishnan*", "(1992) 1 SCC 160", "Supreme Court, [bench]", "Restriction not in articles does not bind (para [n])", "[followed / distinguished]", "[UNVERIFIED]"]
+  ]
+}

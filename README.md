@@ -2,9 +2,9 @@
 
 Author: **Sankalp Dharana**
 
-Twenty-four projects built with [Claude Code](https://code.claude.com) in 2026: a memory plugin for Claude Code itself, Bayesian and Monte Carlo
-models of how Indian courts and regulators behave, legal writing and study skills, document
-tooling, and a set of macOS-native tools that do the jobs of ffmpeg, Whisper and Tesseract.
+Twenty-six projects built with [Claude Code](https://code.claude.com) in 2026: a memory plugin for Claude Code itself, Bayesian and Monte Carlo
+models of how Indian courts and regulators behave, legal research, drafting and study skills,
+document tooling, and a set of macOS-native tools that do the jobs of ffmpeg, Whisper and Tesseract.
 
 ## The projects
 
@@ -61,8 +61,10 @@ tooling, and a set of macOS-native tools that do the jobs of ffmpeg, Whisper and
 | 22 | [law-tech-soc](legal-skills/law-tech-soc) | Critical frame for algorithmic governance and AI regulation questions |
 | 23 | [law-student-voice](legal-skills/law-student-voice) | Rewrites so the piece reads like a thoughtful law student, not an AI |
 | 24 | [academic-voice-writer](legal-skills/academic-voice-writer) | Matches your own academic style from a writing sample |
+| 25 | [research-memo](legal-skills/research-memo) | Indian-law research memo: authority-ranked research, every citation checked, Word file with footnotes |
+| 26 | [legal-drafting](legal-skills/legal-drafting) | Deal documents, DD reports, notes to partners and litigation drafting, with Indian-law checklists |
 
-The folder's README also credits the research and drafting skills by others that I use with these.
+The folder's README also credits skills by others that I use alongside these.
 
 ## Notes
 

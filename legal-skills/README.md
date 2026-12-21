@@ -1,10 +1,13 @@
 # Legal skills
 
-Claude skills for the writing and study side of law work: drafting analytical essays and
-papers, turning lectures into notes, analysing AI and technology law, and keeping the writing in a natural student voice.
+Claude skills for law work and study: researching and writing memos, drafting deal documents,
+due diligence reports, emails and litigation papers, writing analytical essays, turning
+lectures into notes, analysing AI and technology law, and keeping writing in a natural voice.
 
 | Skill | Use it for |
 |---|---|
+| [research-memo](research-memo) | Researching an Indian-law question and writing it up as a checked, answer-first memo |
+| [legal-drafting](legal-drafting) | Deal documents, due diligence reports, notes and emails, and litigation drafting |
 | [analytical-law-essay](analytical-law-essay) | Drafting essays, reflections and research papers with OSCOLA citations |
 | [academic-notes](academic-notes) | Lecture notes, revision notes and active-recall questions, saved to Notion |
 | [law-tech-soc](law-tech-soc) | Critical analysis of algorithmic governance and AI regulation |
@@ -14,7 +17,7 @@ papers, turning lectures into notes, analysing AI and technology law, and keepin
 Each folder has a `SKILL.md`. Copy it into `~/.claude/skills/<name>/` for Claude Code, or
 upload it as a skill in Claude.
 
-## Skills by others that I use alongside these
+## Skills by others that I also use
 
 Not mine and not copied here; they are worth installing from their authors.
 
