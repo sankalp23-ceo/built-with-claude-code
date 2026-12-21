@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta name="author" content="Sankalp Dharana"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Section 34 predictor</title>
+<style>
+:root{--bg:#f5f6f7;--card:#fff;--ink:#16181d;--ink2:#474c56;--mut:#6c717b;--line:rgba(22,24,29,.09);--line2:rgba(22,24,29,.16);--acc:#284b8c;--accsoft:#c9d4e8;--warn:#7a4a0c;--warnbg:#f7efe1;--tag:#eceef1;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--ease:cubic-bezier(.2,0,0,1)}
+@media(prefers-color-scheme:dark){:root{--bg:#111215;--card:#191b1f;--ink:#eceef2;--ink2:#b3b8c1;--mut:#878d97;--line:rgba(236,238,242,.08);--line2:rgba(236,238,242,.16);--acc:#8eaee6;--accsoft:#2a3550;--warn:#e6c38c;--warnbg:#2a2318;--tag:#24272c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans)}
+main{max-width:1120px;margin:auto;padding:32px 24px 64px}
+h1{font-size:28px;line-height:1.2;font-weight:500;letter-spacing:-.01em;margin:0 0 8px}
+h2{font-size:16px;font-weight:500;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+p{margin:0 0 8px}.lede{font-size:16px;color:var(--ink2)}.mut{color:var(--mut);font-size:13px}b{font-weight:500}
+.tag{font:400 11px/16px var(--mono);color:var(--mut);background:var(--tag);border-radius:4px;padding:0 6px;letter-spacing:0}
+.ex{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 24px;align-items:center}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:20px}
+.res{position:sticky;top:16px}
+button,select,input{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line2);border-radius:8px;padding:8px 12px;min-height:40px;transition:border-color 120ms var(--ease),background-color 120ms var(--ease)}
+button{cursor:pointer}button:hover{border-color:var(--acc)}button:active{transform:scale(.98)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2);margin-bottom:4px}
+select,input[type=text]{width:100%}.f{margin-bottom:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:400;font-size:13px;color:var(--mut);padding:0 8px 8px 0}
+td{padding:4px 8px 4px 0;color:var(--ink2)}td input{width:80px;min-height:32px;padding:4px 8px;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.ev{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:8px;margin-bottom:8px}.ev select{grid-column:1/-1}
+.ev button{padding:0;display:grid;place-items:center;color:var(--mut)}.ev button svg{width:16px;height:16px}
+.ov{font-size:13px;color:var(--mut);margin:0 0 16px;display:flex;gap:8px;align-items:center}.ov input{min-height:0;margin:0}
+.big{font-size:56px;font-weight:500;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:4px 0 12px}
+#range{color:var(--ink2);font-size:14px;font-variant-numeric:tabular-nums}
+.flag{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:8px 12px;font-size:13px;margin:12px 0}.flag:empty{display:none}
+svg{width:100%;height:auto;display:block}svg text{fill:var(--ink2);font-size:13px;font-family:var(--sans)}svg .m{fill:var(--mut);font:11px var(--mono)}svg .n{fill:var(--ink);font:13px var(--mono)}
+ul{padding-left:20px;margin:0}li{margin-bottom:8px;color:var(--ink2)}li b{color:var(--ink)}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.res{position:static}h1{font-size:24px}.big{font-size:48px}}
+</style></head><body><main>
+<h1>Will this award be set aside under section 34?</h1>
+<p class="lede">Research prototype. It starts from Delhi High Court results, then updates for the judge’s past decisions and the evidence you add.</p>
+<p class="mut">Not legal advice. Nothing you type leaves this page. Use labels such as “Judge A”, and leave out client names. Tags show where each number comes from: <span class="tag">data</span> or <span class="tag">estimate</span></p>
+<div class="ex"><span class="mut">Invented examples</span><button data-ex="0">One-sided appointment, strict judge</button><button data-ex="1">Weak patent illegality case</button><button data-ex="2">Same case, different judge</button></div>
+<div class="grid"><div>
+<section><h2>1. The challenge</h2><div class="f"><label for="g">Main ground <span class="tag">data</span></label><select id="g"></select></div><div class="f" style="margin:0"><label for="late">When was the petition filed?</label><select id="late"><option value="ok">Within three months of receiving the award</option><option value="grace">Within the further 30 days</option><option value="out">Later than that</option></select></div></section>
+<section><h2>2. The judge’s past section 34 decisions <span class="tag">data</span></h2><p class="mut">Count decided petitions only. Leave at 0 if unknown.</p><table><thead><tr><th>Ground</th><th>Decided</th><th>Set aside or modified</th></tr></thead><tbody id="rec"></tbody></table>
+<div class="f" style="margin:16px 0 0"><label for="tau">How much do judges usually differ? <span class="tag">estimate</span></label><select id="tau"><option value=".2">A little</option><option value=".4" selected>Moderately (assumed)</option><option value=".7">A lot</option></select></div></section>
+<section><h2>3. Evidence in this case <span class="tag">estimate</span></h2><div id="evs"></div><button id="add">Add evidence</button>
+<div class="f" style="margin:16px 0 0"><label for="trust">How much weight should your own ratings get? <span class="tag">estimate</span></label><select id="trust"><option value=".5" selected>Half (allows for overconfidence)</option><option value="1">Full</option></select></div></section></div>
+<div class="res"><section aria-live="polite"><h2>Chance the award is set aside or modified</h2><div class="big" id="p"></div><p id="range"></p><div class="flag" id="flag"></div><svg id="hist" viewBox="0 0 480 160" role="img" aria-label="Spread of simulated chances"></svg></section>
+<section><h2>What moved the estimate</h2><svg id="steps" viewBox="0 0 480 100" role="img" aria-label="Estimate after each step"></svg><p class="mut" id="txt" style="margin:8px 0 0"></p></section></div></div>
+<section><h2>How far to trust this</h2><ul>
+<li><b>The estimate applies only if the court decides the petition.</b> Many are withdrawn, settled or still waiting.</li>
+<li><b>The starting rates are real but limited.</b> They come from 781 Delhi petitions registered in 2021 to 2024 and disposed of, where grounds were read from orders and judgments (Yadav, Pathak and Ganesh, 2026). Later rulings may have changed them.</li>
+<li><b>The judge setting is assumed.</b> I have not measured how much Indian judges differ in section 34 cases.</li>
+<li><b>Evidence ratings are your opinion.</b> In my tests, ratings that were twice too strong gave forecasts of 90% that came true 67% of the time.</li>
+<li><b>It has not been tested on real later cases.</b> Do not use it to advise a client.</li></ul></section>
+</main><script>
+const G={'Tribunal composition':[52,70],'No proper notice':[5,22],'Invalid agreement':[5,21],'Beyond scope of reference':[15,118],'Patent illegality':[52,481],'Public policy':[35,392]},N=40000;
+const S={'h3':[6,14,'Strongly favours setting aside'],'h2':[2.2,4.5,'Moderately favours setting aside'],'h1':[1.1,2.2,'Slightly favours setting aside'],'d1':[1/2.2,1/1.1,'Slightly favours the award'],'d2':[1/4.5,1/2.2,'Moderately favours the award'],'d3':[1/14,1/6,'Strongly favours the award']};
+const EX=[{g:'Tribunal composition',rec:{'Tribunal composition':[6,2],'Patent illegality':[25,1],'Public policy':[14,0]},ev:[['One side alone chose the arbitrator','h2',0],['Written objection raised at once','h1',1]]},{g:'Patent illegality',rec:{'Patent illegality':[25,1],'Public policy':[20,1]},ev:[['Tribunal ignored one document','h1',0]]},{g:'Patent illegality',rec:{'Patent illegality':[25,8],'Public policy':[20,5]},ev:[['Tribunal ignored one document','h1',0]]}];
+const $=i=>document.getElementById(i),ex=x=>1/(1+Math.exp(-x)),lse=x=>x>0?x+Math.log1p(Math.exp(-x)):Math.log1p(Math.exp(x));
+let seed;const rnd=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const nor=()=>Math.sqrt(-2*Math.log(1-rnd()))*Math.cos(6.283185307*rnd());
+function gam(a){const d=a-1/3,c=1/Math.sqrt(9*d);for(;;){let x,v;do{x=nor();v=1+c*x}while(v<=0);v=v*v*v;if(Math.log(1-rnd())<.5*x*x+d-d*v+d*Math.log(v))return d*v}}
+function predict(g,rec,ev,tau,trust){seed=20261216;const K=Object.keys(G),w=new Float64Array(N),x=new Float64Array(N),b0=new Float64Array(N);let mx=-1/0;
+ for(let i=0;i<N;i++){const t=Math.abs(nor())*tau/.6745,u=nor()*t;let l=0;for(const k of K){const[a,n]=G[k],b=Math.log(gam(a+.5)/gam(n-a+.5)),e=b+u+nor()*t*.5;if(rec[k])l+=rec[k][1]*e-rec[k][0]*lse(e);if(k===g){x[i]=e;b0[i]=b}}w[i]=l;if(l>mx)mx=l}
+ let s=0;for(let i=0;i<N;i++){s+=Math.exp(w[i]-mx);w[i]=s}const y=new Float64Array(N);let j=0;const o=rnd();for(let i=0;i<N;i++){const c=(i+o)/N*s;while(w[j]<c&&j<N-1)j++;y[i]=x[j]}
+ const mean=a=>{let z=0;for(const v of a)z+=ex(v);return z/N},st=[['Delhi rate for this ground',mean(b0),'data']];if(Object.values(rec).some(r=>r[0]))st.push(['+ judge’s record',mean(y),'data']);
+ let seen=false;for(const[lab,k,ov]of ev){const[lo,hi]=S[k],m=(Math.log(lo)+Math.log(hi))/2,sd=(Math.log(hi)-Math.log(lo))/2/1.2816,d=ov&&seen?.4:1;seen=true;for(let i=0;i<N;i++)y[i]+=trust*d*(m+sd*nor());st.push(['+ '+(lab||'Evidence'),mean(y),'estimate'])}
+ const p=y.map(ex).sort();return{p:mean(y),lo:p[N*.05|0],hi:p[N*.95|0],st,d:p}}
+window.predict=predict;
+const XI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+for(const k in G){$('g').add(new Option(`${k} (${G[k][0]} of ${G[k][1]} succeeded)`,k));const r=$('rec').insertRow();r.innerHTML=`<td>${k}</td><td><input type="number" min="0" max="2000" value="0" data-k="${k}" data-i="0" aria-label="${k}: decided"></td><td><input type="number" min="0" max="2000" value="0" data-k="${k}" data-i="1" aria-label="${k}: set aside or modified"></td>`}
+function addEv(l='',k='h1',ov=0){const d=document.createElement('div');d.className='item';d.innerHTML=`<div class="ev"><input type="text" maxlength="60" aria-label="Evidence" placeholder="For example, no notice of hearing"><button aria-label="Remove evidence">${XI}</button><select aria-label="Strength">${Object.entries(S).map(([a,b])=>`<option value="${a}">${b[2]}</option>`).join('')}</select></div><label class="ov"><input type="checkbox">Overlaps with evidence listed above</label>`;d.querySelector('input').value=l;d.querySelector('select').value=k;d.querySelector('[type=checkbox]').checked=!!ov;d.querySelector('button').onclick=()=>{d.remove();run()};$('evs').append(d)}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),pc=v=>v<.01?'under 1%':v>.99?'over 99%':Math.round(v*100)+'%';
+function run(){const rec={};let bad='';document.querySelectorAll('[data-k]').forEach(i=>{(rec[i.dataset.k]??=[0,0])[+i.dataset.i]=Math.max(0,Math.floor(+i.value||0))});for(const k in rec)if(rec[k][1]>rec[k][0])bad=k;
+ const ev=[...document.querySelectorAll('.item')].map(d=>[d.querySelector('[type=text]').value.trim(),d.querySelector('select').value,d.querySelector('[type=checkbox]').checked]);
+ const clear=m=>{$('p').textContent='–';$('range').textContent='';$('hist').innerHTML=$('steps').innerHTML='';$('txt').textContent='';$('flag').textContent=m};
+ if(bad)return clear(`Check “${bad}”: the judge cannot set aside more petitions than were decided.`);
+ if($('late').value==='out'){clear('Section 34(3) bars the petition. The law allows three months, plus 30 days for good cause, and no more. This is a fixed rule, so no odds are calculated. Check the date the award was received and any time that is excluded.');$('p').textContent='Barred';return}
+ const r=predict($('g').value,rec,ev,+$('tau').value,+$('trust').value);$('p').textContent=pc(r.p);$('range').textContent=`90% of simulated cases fall between ${pc(r.lo)} and ${pc(r.hi)}.`;
+ const f=[];if($('late').value==='grace')f.push('This assumes the court accepts your reason for filing late.');if(r.hi-r.lo>.4)f.push('The range is too wide to rely on. Treat this as “uncertain”.');$('flag').textContent=f.join(' ');
+ const B=new Array(40).fill(0);r.d.forEach(v=>B[Math.min(39,v*40|0)]++);const m=Math.max(...B),base=120,px=v=>10+v*460,ex1=px(r.p),anc=ex1>420?'end':ex1<60?'start':'middle';
+ $('hist').innerHTML=`<rect x="${px(r.lo)}" y="24" width="${px(r.hi)-px(r.lo)}" height="${base-24}" fill="var(--accsoft)" opacity=".35"/>`+B.map((c,i)=>{const h=c/m*88,v=(i+.5)/40;return`<rect x="${10+i*11.5}" y="${base-h}" width="9.5" height="${h}" rx="2" fill="${v>=r.lo&&v<=r.hi?'var(--acc)':'var(--accsoft)'}"><title>${(i*2.5)}–${(i+1)*2.5}%: ${(c/N*100).toFixed(1)}% of simulations</title></rect>`}).join('')
+  +`<line x1="10" x2="470" y1="${base}" y2="${base}" stroke="var(--line2)"/><line x1="${ex1}" x2="${ex1}" y1="20" y2="${base}" stroke="var(--ink)" stroke-width="1.5"/><text class="m" x="${ex1}" y="14" text-anchor="${anc}">estimate ${pc(r.p)}</text>`
+  +[0,25,50,75,100].map(v=>`<text class="m" x="${px(v/100)}" y="${base+18}" text-anchor="${v?v==100?'end':'middle':'start'}">${v}%</text>`).join('')+`<text class="m" x="470" y="${base+34}" text-anchor="end">shaded: middle 90% of runs</text>`;
+ const H=r.st.length*40+4,X=v=>266+v*162;$('steps').setAttribute('viewBox',`0 0 480 ${H}`);$('steps').innerHTML=r.st.map(([l,v,kind],i)=>{const y=18+i*40,q=i?r.st[i-1][1]:v;return`<line x1="266" x2="428" y1="${y}" y2="${y}" stroke="var(--line2)"/><line x1="${X(q)}" x2="${X(v)}" y1="${y}" y2="${y}" stroke="var(--acc)" stroke-width="4" stroke-linecap="round"/><circle cx="${X(v)}" cy="${y}" r="5" fill="var(--acc)"/><text x="0" y="${y+1}">${esc(l.length>38?l.slice(0,37)+'…':l)}<title>${esc(l)}</title></text><text class="m" x="0" y="${y+16}">${kind}</text><text class="n" x="478" y="${y+5}" text-anchor="end">${pc(v)}</text>`}).join('');
+ const n=Object.values(rec).reduce((a,b)=>a+b[0],0);$('txt').textContent=n?`The judge’s ${n} past decisions are compared with what an average judge would have done on the same grounds, so a run of weak cases does not count against anyone.`:'No judge record entered, so the estimate assumes an unknown judge.'}
+function load(e){$('g').value=e.g;$('late').value='ok';document.querySelectorAll('[data-k]').forEach(i=>i.value=(e.rec[i.dataset.k]||[0,0])[+i.dataset.i]);$('evs').innerHTML='';e.ev.forEach(a=>addEv(...a));run()}
+document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>load(EX[b.dataset.ex]));$('add').onclick=()=>{addEv();run()};let tm;document.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(run,150)});load(EX[0]);
+</script></body></html>

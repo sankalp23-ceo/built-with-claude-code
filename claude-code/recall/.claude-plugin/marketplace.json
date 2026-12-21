@@ -1,0 +1,26 @@
+{
+  "name": "sankalp-plugins",
+  "description": "Sankalp Dharana's Claude Code plugins — currently recall, a dependency-free persistent-memory plugin.",
+  "owner": {
+    "name": "Sankalp Dharana"
+  },
+  "plugins": [
+    {
+      "name": "recall",
+      "source": "./",
+      "description": "Persistent memory for Claude Code — records what happens in every session and hands a compact digest to the next one. Pure Python, no daemon, no dependencies.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Sankalp Dharana"
+      },
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": [
+        "memory",
+        "context",
+        "sessions",
+        "sqlite"
+      ]
+    }
+  ]
+}

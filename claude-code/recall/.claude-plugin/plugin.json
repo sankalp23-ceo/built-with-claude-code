@@ -1,0 +1,23 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "recall",
+  "version": "0.1.0",
+  "description": "Persistent memory for Claude Code — records what happens in every session (prompts, files, commands, decisions) and hands a compact digest to the next one. Pure Python, no daemon, no dependencies.",
+  "author": {
+    "name": "Sankalp Dharana"
+  },
+  "repository": "https://github.com/sankalp23-ceo/built-with-claude-code",
+  "license": "MIT",
+  "keywords": [
+    "claude",
+    "claude-code",
+    "plugin",
+    "memory",
+    "context",
+    "sessions",
+    "sqlite",
+    "fts5",
+    "python"
+  ],
+  "homepage": "https://github.com/sankalp23-ceo/built-with-claude-code/tree/main/claude-code/recall#readme"
+}
