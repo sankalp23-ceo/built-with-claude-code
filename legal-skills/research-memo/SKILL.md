@@ -33,6 +33,9 @@ the client's facts.
 ## 2. Research in order of authority
 
 Work down this list and stop going wider once the question is answered with authority that binds.
+Before stopping, look for anything decided or notified in the last two years: search recent
+case notes and law firm updates on the point, then open each new decision at source. Fast-moving
+areas (FEMA, SEBI, arbitration, insolvency) often have a recent order that changes the answer.
 
 | Layer | Where to look | Notes |
 |---|---|---|
@@ -59,6 +62,20 @@ Rules for weighing cases:
   Give the old and new section numbers where both matter.
 - For a commercial suit, check whether pre-institution mediation under section 12A of the
   Commercial Courts Act 2015 applies.
+- A Supreme Court order refusing special leave in a line or two, without reasons, settles that
+  case but does not itself lay down law; the judgment below remains the authority. A short
+  order recording a party's or a regulator's stand carries less weight than a reasoned judgment.
+  Say which kind of decision you are relying on.
+
+Getting the text:
+
+- Supreme Court judgments and orders: PDFs on api.sci.gov.in (find the link by searching the
+  case number or party names).
+- High Courts: the court's own website. Several serve judgment PDFs with a neutral citation.
+- Rules and master directions: the regulator's consolidated copy (for FEMA, rbi.org.in). Note
+  its "updated up to" date.
+- Indian Kanoon document pages are a convenient full-text copy. If its search page does not
+  load, find the document through a web search limited to indiankanoon.org.
 
 ## 3. Check every authority before it goes in the memo
 
@@ -75,6 +92,24 @@ paragraph being relied on. For each one record:
 Quotations are copied from a reliable copy of the judgment (the official site or a reporter),
 with the paragraph number. Free databases are fine for finding a case, but check paragraph
 numbers and quotations against a reported or official copy.
+
+Traps to check for:
+
+- **Paragraph numbers differ between copies.** The court's own copy and the SCC or SCC OnLine
+  report often number the same passage differently, so a High Court quoting "para 87" of a
+  Supreme Court case may mean a different paragraph in the official text. Say which numbering
+  the memo uses (prefer the court's own copy) and note it in the case's first footnote.
+- **Make sure you opened the right decision.** Check parties, court, date and citation against
+  what you meant to cite. Links inside judgments on databases sometimes point to an earlier
+  decision between the same parties.
+- **Take case numbers, dates and benches from the court's copy**, not from commentary, which
+  gets them wrong surprisingly often.
+- **Neutral citations:** add one only if you have seen it on the judgment or an official list.
+- **Statute text quoted inside a judgment** is a fallback. If you could not open the Act itself,
+  say so in the authorities table.
+- **Authorities you could not open** (a judgment behind a paywall, a case known only from a
+  case note) may be mentioned only with [UNVERIFIED] and a note of where the description came
+  from. Describe them as "reported to hold", never as settled.
 
 If something cannot be verified in the time available, it may still go in, but marked
 **[UNVERIFIED]** in the text and in the authorities table, with what is left to check. Never

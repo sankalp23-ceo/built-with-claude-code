@@ -53,7 +53,15 @@ for name, size in (("Heading 1", 13), ("Heading 2", 11.5)):
     st.paragraph_format.space_before = Pt(12); st.paragraph_format.space_after = Pt(4)
 
 TOKEN = re.compile(r"(\*\*[^*]+\*\*|\*[^*]+\*)")
+def smart_quotes(text):
+    """Straight quotes to curly ones: opening after a space, bracket or dash, closing elsewhere."""
+    text = re.sub(r'(^|[\s(\[\u2013\u2014/*])"', "\\1\u201c", text)
+    text = text.replace('"', "\u201d")
+    text = re.sub(r"(^|[\s(\[\u2013\u2014/*])'", "\\1\u2018", text)
+    return text.replace("'", "\u2019")
+
 def add_runs(par, text):
+    text = smart_quotes(text)
     for part in TOKEN.split(text):
         if not part:
             continue
