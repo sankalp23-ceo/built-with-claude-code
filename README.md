@@ -2,9 +2,9 @@
 
 Author: **Sankalp Dharana**
 
-Nineteen projects built with [Claude Code](https://code.claude.com) in 2026: a memory plugin for Claude Code itself, Bayesian and Monte Carlo
-models of how Indian courts and regulators behave, document tooling for legal writing, and a
-set of macOS-native tools that do the jobs of ffmpeg, Whisper and Tesseract.
+Twenty-four projects built with [Claude Code](https://code.claude.com) in 2026: a memory plugin for Claude Code itself, Bayesian and Monte Carlo
+models of how Indian courts and regulators behave, legal writing and study skills, document
+tooling, and a set of macOS-native tools that do the jobs of ffmpeg, Whisper and Tesseract.
 
 ## The projects
 
@@ -51,6 +51,18 @@ set of macOS-native tools that do the jobs of ffmpeg, Whisper and Tesseract.
 |---|---|---|
 | 18 | [elective-grade-simulator](decision-models/elective-grade-simulator) | Monte Carlo of the final grade in each elective, from each course's assessment weights |
 | 19 | [competition-odds](decision-models/competition-odds) | Chain-of-gates model of the odds of being selected for a competition abroad, with correlated risks and a leverage ranking |
+
+### Legal skills → [`legal-skills/`](legal-skills)
+
+| # | Project | What it is |
+|---|---|---|
+| 20 | [analytical-law-essay](legal-skills/analytical-law-essay) | Drafts analytical essays and research papers: dialectical plan, word budget, OSCOLA 5th edition |
+| 21 | [academic-notes](legal-skills/academic-notes) | Lecture material into exam-ready notes with active-recall questions, saved to Notion |
+| 22 | [law-tech-soc](legal-skills/law-tech-soc) | Critical frame for algorithmic governance and AI regulation questions |
+| 23 | [law-student-voice](legal-skills/law-student-voice) | Rewrites so the piece reads like a thoughtful law student, not an AI |
+| 24 | [academic-voice-writer](legal-skills/academic-voice-writer) | Matches your own academic style from a writing sample |
+
+The folder's README also credits the research and drafting skills by others that I use with these.
 
 ## Notes
 
